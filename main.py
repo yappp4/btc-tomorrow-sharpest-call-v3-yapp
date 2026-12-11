@@ -32,6 +32,9 @@ def main():
         f"${half:,} hits 50% Fib."
     )
     assert 1 <= len(text) <= 160, len(text)
+    # The brief demands a single sentence: exactly one terminal period,
+    # no extra sentence-ending stops hiding in the numbers or the catalyst.
+    assert text.count(".") == 1 and text.endswith("."), text
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
